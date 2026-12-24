@@ -167,6 +167,8 @@ dd { font-weight: 700; line-height: 1.35; }
 .chests { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 20px; }
 .points { display: grid; gap: 8px; list-style: square; padding-left: 20px; }
 .chest { display: grid; grid-template-rows: auto 1fr; }
+/* With an odd number of projects, the newest one takes a full row. */
+.chest:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
 .chest .gui { display: flex; flex-direction: column; gap: 10px; }
 .chest .row { margin-top: auto; padding-top: 6px; }
 .chest-box { position: relative; justify-self: center; background: none; border: 0; padding-top: 34px; }

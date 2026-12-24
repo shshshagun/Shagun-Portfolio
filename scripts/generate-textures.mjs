@@ -134,6 +134,7 @@ const ores = {
   sapphire: ["#3d6be0", "#a9c4ff", "#1f3a94"],
   amethyst: ["#a55be0", "#e3bdff", "#64309a"],
   emerald: ["#35c668", "#b0ffc8", "#167a3b"],
+  rose: ["#f56bb0", "#ffd0e8", "#a82f6e"],
 };
 for (const [name, [mid, hi, lo]] of Object.entries(ores)) {
   const t = stone();
@@ -260,6 +261,13 @@ new Tex().rect(4, 2, 8, 5, "#f0c23b").rect(5, 7, 6, 2, "#f0c23b").rect(7, 9, 2, 
   const [mid, hi, lo] = ores.amethyst;
   new Tex().rect(7, 2, 3, 11, mid).rect(3, 6, 3, 7, mid).rect(11, 5, 2, 8, mid).rect(7, 2, 1, 9, hi).rect(3, 6, 1, 5, hi).rect(11, 5, 1, 5, hi).rect(9, 5, 1, 8, lo).rect(5, 8, 1, 5, lo).rect(3, 12, 10, 1, lo).outline(DARK).save("item_amethyst");
 }
+{
+  const [mid, hi, lo] = ores.rose;
+  spans(new Tex(), 2, [[7, 8], [7, 8], [6, 9], [5, 10], [2, 13], [2, 13], [5, 10], [6, 9], [7, 8], [7, 8]], mid).rect(7, 3, 1, 4, hi).rect(4, 6, 3, 1, hi).rect(9, 7, 4, 1, lo).rect(8, 9, 1, 3, lo).outline(DARK).save("item_rose");
+}
+// A speech bubble with a tick, for the support assistant
+new Tex().rect(2, 3, 12, 8, "#2fa58c").rect(2, 3, 12, 1, "#7fe0c9").rect(2, 10, 12, 1, "#1b6e5d").rect(4, 11, 3, 1, "#1b6e5d").rect(4, 12, 2, 1, "#1b6e5d")
+  .rect(5, 7, 1, 1, "#ffffff").rect(6, 8, 1, 1, "#ffffff").rect(7, 8, 1, 1, "#ffffff").rect(8, 7, 1, 1, "#ffffff").rect(9, 6, 1, 1, "#ffffff").rect(10, 5, 1, 1, "#ffffff").outline(DARK).save("item_chat");
 {
   // A tunnel mouth with a crack above it
   const t = new Tex().noise("tunnel", ["#8b8e91", "#7c7f82", "#96999c"], 2, 2, 12, 12);
